@@ -164,6 +164,9 @@ final class GuidedSessionTests: XCTestCase {
     /// Let the engine's timer task observe the clock we just moved.
     private func settle(_ engine: WorkoutSessionEngine) async {
         for _ in 0..<10 { await Task.yield() }
+        // A few yields aren't always enough on a slow CI runner; give the
+        // timer task real time on the main actor too.
+        try? await Task.sleep(nanoseconds: 50_000_000)
     }
 
     @MainActor
